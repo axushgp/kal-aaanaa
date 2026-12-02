@@ -49,25 +49,6 @@ Without keys, the chat answers from the saved data, labelled "Answered from Kal 
 
 To connect an AI assistant locally over MCP, see [docs/setup.md](docs/setup.md#ai-assistants-mcp). In [docs/setup.md](docs/setup.md): [collecting live data](docs/setup.md#live-data-needs-a-serpapi-key), [the full quickstart and chat API](docs/setup.md#quickstart), [hosting and environment variables](docs/setup.md#hosting-the-live-site), [tests](docs/setup.md#tests).
 
-## How it uses SerpApi
-
-Search data is the measuring instrument, not a lookup: many searches across every office and several sources, each checked against the department's own record, show where the official promise and the public picture part ways. Six engines build the dataset:
-
-| Engine | Why it's used |
-|---|---|
-| `google_maps` | Finds every listing a citizen might reach, with its phone, hours and `unclaimed_listing` flag, and tells the real office apart from agents trading on its name |
-| `google_maps_reviews` | Newest-first pages give an unbiased sample of what citizens report; keyword pages (`phone`, `bribe`, `agent`) find quotes but never count towards shares |
-| `google` | What a citizen sees when they search for the office's phone number |
-| `google_ai_overview` | What Google's AI tells them, with every number and PIN checked against the directory |
-| `google_ai_mode` | Google's other AI answer to the same question, checked the same way, to compare the two |
-| `bing_maps` | The same office outside Google, to show whether the gap is Google's or the office's |
-
-Every parameter is in [docs/serpapi.md](docs/serpapi.md#engines-and-parameters). The chat and MCP server add two live searches for questions the saved data doesn't cover: `google` restricted to government sites first (`as_sitesearch=gov.in`), and `google_news` for current events such as a portal outage.
-
-All calls go through SerpApi's Python SDK (the `serpapi` package, optional extra `live`), wrapped in an on-disk cache, a per-run budget, a `--plan` dry run and key redaction. Live searches check SerpApi's free Account API and stop before touching the credits kept for refreshing the dataset. Every result keeps its `search_metadata.id`, so each finding traces back to its search.
-
-**Cost:** 628 searches for 60 offices, about 10.5 per office; a re-run from the cache costs nothing. [Credits per run](docs/serpapi.md#credits-per-run), [another city](docs/serpapi.md#another-city) and [all of India](docs/serpapi.md#all-of-india), and the [choices that save credits](docs/serpapi.md#choices-that-save-credits): [docs/serpapi.md](docs/serpapi.md).
-
 ## Scope, and scaling to all of India
 
 **Covered today:** Bengaluru, every office of three types: all 13 RTOs, all 43 sub-registrar offices, and the 4 passport offices (the RPO and its 3 Bengaluru centres), measured on December 1, 2026, with 628 SerpApi searches. Not covered yet: other cities, other office types (police stations, municipal ward offices, hospitals), and change over time, since the snapshot is one moment. A new office type takes [five steps](docs/add-an-office-type.md).
