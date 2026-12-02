@@ -42,3 +42,6 @@ packages = ["kalaana"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.vercel]
+entrypoint = "kalaana.web:app"
