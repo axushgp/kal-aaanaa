@@ -1,8 +1,8 @@
-# Kal Aana
+# Kal Aaana
 
-![Kal Aana's home page: "Namaskara, Bengaluru." over a soft lilac panel where published office landlines drift and a rotary dial turns; a marigold glow settles round the ask box after the call goes unanswered](docs/hero.png)
+![Kal Aaana's home page: "Namaskara, Bengaluru." over a soft lilac panel where published office landlines drift and a rotary dial turns; a marigold glow settles round the ask box after the call goes unanswered](docs/hero.png)
 
-**"Kal aana": come back tomorrow.** Every Indian has heard it at a government counter. Kal Aana measures what Bengaluru's public offices promise against what citizens find on Google, and helps a citizen act on the gap.
+**"Kal aanaa": come back tomorrow.** Every Indian has heard it at a government counter. Kal Aaana measures what Bengaluru's public offices promise against what citizens find on Google, and helps a citizen act on the gap.
 
 Built for the **3xRV Hackathon** (December 2026).
 
@@ -22,7 +22,7 @@ I passed my learner's licence test at RTO Bengaluru South (KA-05). The approval 
 
 ## What you get
 
-![Asking Kal Aana on the live site: "Applied for my learner's licence at RTO South 3 weeks ago, still waiting". Claude Sonnet 5.5 picks the tools; the cards come from the data: 17 working days against a 7-day limit, and a reviewer's "20days" at the same office](docs/chat-answer.png)
+![Asking Kal Aaana on the live site: "Applied for my learner's licence at RTO South 3 weeks ago, still waiting". Claude Sonnet 5.5 picks the tools; the cards come from the data: 17 working days against a 7-day limit, and a reviewer's "20days" at the same office](docs/chat-answer.png)
 
 - **Ask** (`/`): describe your problem in your own words. It counts your working days against the legal limit, gives the office's own number, shows what Google told you instead, drafts the complaint letter, and searches government sites live for anything else.
 - **Report cards** (`/offices`): every office of a type, sortable by listing score or reported problems.
@@ -45,7 +45,7 @@ python3 -m venv .venv && source .venv/bin/activate     # Windows: py -m venv .ve
 pip install -e . && kalaana serve                      # then open http://127.0.0.1:8000
 ```
 
-Without keys, the chat answers from the saved data, labelled "Answered from Kal Aana's saved data (no AI model)". With a model key (any OpenAI-compatible API, such as Claude, OpenAI or Gemini, or a local Ollama), the model writes the answers, and with a SerpApi key it can search live: see [docs/setup.md](docs/setup.md#choosing-a-reader).
+Without keys, the chat answers from the saved data, labelled "Answered from Kal Aaana's saved data (no AI model)". With a model key (any OpenAI-compatible API, such as Claude, OpenAI or Gemini, or a local Ollama), the model writes the answers, and with a SerpApi key it can search live: see [docs/setup.md](docs/setup.md#choosing-a-reader).
 
 To connect an AI assistant locally over MCP, see [docs/setup.md](docs/setup.md#ai-assistants-mcp). In [docs/setup.md](docs/setup.md): [collecting live data](docs/setup.md#live-data-needs-a-serpapi-key), [the full quickstart and chat API](docs/setup.md#quickstart), [hosting and environment variables](docs/setup.md#hosting-the-live-site), [tests](docs/setup.md#tests).
 
