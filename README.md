@@ -1,10 +1,8 @@
 # Kal Aana
 
-[![Kal Aana's home page: "Namaskara, Bengaluru." over a soft lilac panel where published office landlines drift and a rotary dial turns; a marigold glow settles round the ask box after the call goes unanswered](docs/hero.png)](https://kal-aana.gradestone.in)
+![Kal Aana's home page: "Namaskara, Bengaluru." over a soft lilac panel where published office landlines drift and a rotary dial turns; a marigold glow settles round the ask box after the call goes unanswered](docs/hero.png)
 
 **"Kal aana": come back tomorrow.** Every Indian has heard it at a government counter. Kal Aana measures what Bengaluru's public offices promise against what citizens find on Google, and helps a citizen act on the gap.
-
-**Demo video (2:54):** [youtu.be/p6LFUELg3kc](https://youtu.be/p6LFUELg3kc). **Live:** [kal-aana.gradestone.in](https://kal-aana.gradestone.in). **MCP server, nothing to install:** `https://kalaana-mcp.gradestone.in/mcp` ([setup](docs/setup.md#ai-assistants-mcp)).
 
 Built for the **3xRV Hackathon** (December 2026).
 
@@ -42,20 +40,14 @@ A new office type takes [five steps](docs/add-an-office-type.md). Every feature 
 Python 3.11+, no API key, no Node:
 
 ```bash
-cd kal-aana
+cd kal-aaanaa
 python3 -m venv .venv && source .venv/bin/activate     # Windows: py -m venv .venv, then .venv\Scripts\activate
 pip install -e . && kalaana serve                      # then open http://127.0.0.1:8000
 ```
 
 Without keys, the chat answers from the saved data, labelled "Answered from Kal Aana's saved data (no AI model)". With a model key (any OpenAI-compatible API, such as Claude, OpenAI or Gemini, or a local Ollama), the model writes the answers, and with a SerpApi key it can search live: see [docs/setup.md](docs/setup.md#choosing-a-reader).
 
-To use it from Claude Code with nothing installed:
-
-```bash
-claude mcp add --transport http kal-aana https://kalaana-mcp.gradestone.in/mcp
-```
-
-In [docs/setup.md](docs/setup.md): [Claude Desktop or your own MCP server](docs/setup.md#ai-assistants-mcp), [collecting live data](docs/setup.md#live-data-needs-a-serpapi-key), [the full quickstart and chat API](docs/setup.md#quickstart), [hosting and environment variables](docs/setup.md#hosting-the-live-site), [tests](docs/setup.md#tests).
+To connect an AI assistant locally over MCP, see [docs/setup.md](docs/setup.md#ai-assistants-mcp). In [docs/setup.md](docs/setup.md): [collecting live data](docs/setup.md#live-data-needs-a-serpapi-key), [the full quickstart and chat API](docs/setup.md#quickstart), [hosting and environment variables](docs/setup.md#hosting-the-live-site), [tests](docs/setup.md#tests).
 
 ## How it uses SerpApi
 
